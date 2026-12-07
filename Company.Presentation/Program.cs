@@ -1,3 +1,6 @@
+using Company.DataAccess.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 namespace Company.Presentation
 {
     public class Program
@@ -6,8 +9,16 @@ namespace Company.Presentation
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            #region DI Container
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<CompanySystemDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            }); 
+
+
+            #endregion
 
             var app = builder.Build();
 

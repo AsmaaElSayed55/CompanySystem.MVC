@@ -1,16 +1,21 @@
 ﻿namespace Company.DataAccess.Data.Contexts
 {
-    internal class CompanySystemDbContext : DbContext
+    public class CompanySystemDbContext : DbContext
     {
+        public CompanySystemDbContext(DbContextOptions<CompanySystemDbContext> options) : base(options)
+        {
+
+             
+        }
+
         override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
 
-            //optionsBuilder.UseSqlServer("Server=.;Database=CompanySystemDb;Trusted_Connection=True;TrustServerCertificate=True;");
+          
         }
 
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {
-          //  modelBuilder.ApplyConfiguration<Department>(new DepartmentConfigurations());
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CompanySystemDbContext).Assembly);
         }
 
