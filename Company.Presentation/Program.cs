@@ -1,4 +1,8 @@
+using Company.BusinessLogic.Services.Classes;
+using Company.BusinessLogic.Services.Interfaces;
 using Company.DataAccess.Data.Contexts;
+using Company.DataAccess.Data.Repositories.Classes;
+using Company.DataAccess.Data.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Company.Presentation
@@ -17,6 +21,8 @@ namespace Company.Presentation
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             }); 
 
+            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>(); // Registering the DepartmentRepository with the DI container
+            builder.Services.AddScoped<IDepartmentService, DepartmentService>(); // Registering the DepartmentService with the DI container
 
             #endregion
 
