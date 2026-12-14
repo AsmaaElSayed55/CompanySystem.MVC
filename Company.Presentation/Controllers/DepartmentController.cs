@@ -1,6 +1,7 @@
 ﻿using Company.BusinessLogic.DTOs.Department;
 using Company.BusinessLogic.Services.Classes;
 using Company.BusinessLogic.Services.Interfaces;
+using Company.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
 
@@ -72,7 +73,7 @@ namespace Company.Presentation.Controllers
                     {
                         _logger.LogError($"Department can not be created because {ex}");
                         //  return View(departmentDto);
-                        return View("ErrorView");
+                        return View("ErrorView",ex);
 
                     }
                 }
@@ -95,6 +96,78 @@ namespace Company.Presentation.Controllers
             if (department == null)
                 return NotFound(); // 400
             return View(department);
+        }
+
+        #endregion
+
+        #region Edit
+
+        [HttpGet]
+        public IActionResult Edit(int? id)
+        {
+            if (!id.HasValue)
+                return BadRequest();
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if(department == null)
+                return NotFound();
+            var departmmentVM = new DepartmentEditViewModel()
+            {
+                Code = department.Code,
+                Name = department.Name,
+                Description = department.Description,
+                CreatedOn = department.CreatedOn.HasValue ? DateOnly.FromDateTime(department.CreatedOn.Value): default
+            };
+
+            return View(departmmentVM);
+          //  return View(department);
+        }
+
+        [HttpPost]
+
+        public IActionResult Edit([FromRoute]int? id,DepartmentEditViewModel departmentVM)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    if (!id.HasValue)
+                        return BadRequest();
+                    var updatedDeptDto = new UpdatedDepartmentDto()
+                    {
+                        Id=id.Value,
+                        Code = departmentVM.Code,
+                        Name = departmentVM.Name,
+                        Description = departmentVM.Description,
+                        DateOfCreation = departmentVM.CreatedOn
+                    };
+                    int result = _departmentService.UpdateDepartment(updatedDeptDto);
+                    if (result > 0)
+                    {
+                        return Redirect(nameof(Index));
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Department Can't be Updated");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (_env.IsDevelopment())
+                    {
+                        _logger.LogError($"Department can not be created because : {ex.Message} ");
+                    }
+                    else
+                    {
+                        _logger.LogError($"Department can not be created because {ex}");
+                        //  return View(departmentDto);
+                        return View("ErrorView",ex); // send 
+
+                    }
+                }
+            }
+
+            return View(departmentVM);
+
         }
 
         #endregion
