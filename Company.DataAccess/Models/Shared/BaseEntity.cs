@@ -1,4 +1,4 @@
-﻿namespace Company.DataAccess.Models
+﻿namespace Company.DataAccess.Models.Shared
 {
     public class BaseEntity // Include The Common Properties of the Department Table in the Database
     {

@@ -1,4 +1,6 @@
-﻿namespace Company.DataAccess.Models
+﻿using Company.DataAccess.Models.Shared;
+
+namespace Company.DataAccess.Models.DepartmentModule
 {
     public class Department : BaseEntity
     {

@@ -1,5 +1,5 @@
 ﻿using Company.BusinessLogic.DTOs.Department;
-using Company.DataAccess.Models;
+using Company.DataAccess.Models.DepartmentModule;
 using System;
 using System.Collections.Generic;
 using System.Linq;

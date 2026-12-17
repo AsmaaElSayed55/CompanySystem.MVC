@@ -1,4 +1,6 @@
-﻿namespace Company.DataAccess.Data.Repositories.Interfaces
+﻿using Company.DataAccess.Models.DepartmentModule;
+
+namespace Company.DataAccess.Data.Repositories.Interfaces
 {
     public interface IDepartmentRepository
     {

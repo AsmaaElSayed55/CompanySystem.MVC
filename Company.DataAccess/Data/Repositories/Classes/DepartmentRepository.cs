@@ -1,5 +1,6 @@
 ﻿using Company.DataAccess.Data.Contexts;
 using Company.DataAccess.Data.Repositories.Interfaces;
+using Company.DataAccess.Models.DepartmentModule;
 using System;
 using System.Collections.Generic;
 using System.Linq;

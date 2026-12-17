@@ -1,4 +1,7 @@
-﻿namespace Company.DataAccess.Data.Contexts
+﻿using Company.DataAccess.Models.DepartmentModule;
+using Company.DataAccess.Models.EmployeeModule;
+
+namespace Company.DataAccess.Data.Contexts
 {
     public class CompanySystemDbContext : DbContext
     {
@@ -19,7 +22,9 @@
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CompanySystemDbContext).Assembly);
         }
 
-        public DbSet<Department> Departments { get; set; } = null!;
+        public DbSet<Department> Departments { get; set; }
+
+        public DbSet<Employee> Employees { get; set; }
 
     }
 }
