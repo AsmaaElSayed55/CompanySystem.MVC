@@ -1,3 +1,5 @@
+using Company.BusinessLogic;
+using Company.BusinessLogic.Mappings;
 using Company.BusinessLogic.Services.Classes;
 using Company.BusinessLogic.Services.Interfaces;
 using Company.DataAccess.Data.Contexts;
@@ -23,6 +25,16 @@ namespace Company.Presentation
 
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>(); // Registering the DepartmentRepository with the DI container
             builder.Services.AddScoped<IDepartmentService, DepartmentService>(); // Registering the DepartmentService with the DI container
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+
+            // Add AutoMapper
+            // Allow Dependency Injection to use AutoMapper in the project
+
+            builder.Services.AddAutoMapper(Mapping=>Mapping.AddProfile(new MappingProfile()));
+
+            //builder.Services.AddAutoMapper(cfg=> { },typeof(DataAccessLayerAssemblyReference).Assembly); // arrive to project of mapping profile and scan all profile classes in the assembly
+            // Profile class will be scanned automatically from the assembly and registered in the DI container
+            // Create a Profile class that inherits from AutoMapper.Profile and define the mapping configuration in the constructor of the Profile class.
 
             #endregion
 
