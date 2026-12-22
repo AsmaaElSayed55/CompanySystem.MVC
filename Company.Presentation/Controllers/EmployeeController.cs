@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Company.Presentation.Controllers
 {
    
-    public class EmployeeController(IEmployeeService _employeeService) : Controller
+    public class EmployeeController(IEmployeeService _employeeService, IWebHostEnvironment _env,ILogger<EmployeeController> _logger) : Controller
     {
        // BaseUrl/Employee/Index ==> Send Data from Controller ==> View
         #region Index
@@ -28,13 +28,39 @@ namespace Company.Presentation.Controllers
             return View();
         }
 
-
-        //[HttpPost]
-        //public IActionResult Create(CreateEmployeeDto employeeDto
-        //    )
-        //{
-
-        //}
+        [HttpPost]
+        public IActionResult Create(CreateEmployeeDto employeeDto
+            )
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    int result=_employeeService.CreateEmployee(employeeDto);
+                    if (result == 0)
+                    {
+                        return RedirectToAction("Index");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Employee Can't be Created");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (_env.IsDevelopment())
+                    {
+                        _logger.LogError($"Employee Can't be Created because {ex.Message}");
+                    }
+                    else
+                    {
+                        _logger.LogError($"Employee Can't be Created because {ex}");
+                        return View("ErrorView", ex);
+                    }
+                }
+            }
+            return View(employeeDto);
+        }
 
 
 
