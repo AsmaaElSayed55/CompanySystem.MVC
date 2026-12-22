@@ -36,6 +36,8 @@ namespace Company.Presentation
             // Profile class will be scanned automatically from the assembly and registered in the DI container
             // Create a Profile class that inherits from AutoMapper.Profile and define the mapping configuration in the constructor of the Profile class.
 
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+
             #endregion
 
             var app = builder.Build();
