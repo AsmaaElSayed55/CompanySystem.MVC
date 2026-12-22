@@ -154,7 +154,43 @@ namespace Company.Presentation.Controllers
         [HttpGet]
         public IActionResult Delete(int? id)
         {
-            return View();
+            if (!id.HasValue || id == 0)
+                return BadRequest();
+            var employee = _employeeService.GetEmployeeById(id.Value);
+            if (employee == null)
+                return NotFound();
+            return View(employee);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            if(id==0)
+                return BadRequest();
+            try
+            {
+                bool isDeleted = _employeeService.DeleteEmployee(id);
+                if (isDeleted)
+                    return RedirectToAction(nameof(Index));
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Employee Can't be Deleted");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Employee can not be deleted because : {ex.Message} ");
+                }
+                else
+                {
+                    _logger.LogError($"Employee can not be deleted because {ex}");
+                    return View("ErrorView", ex);  
+
+                }
+            }
+            return RedirectToAction(nameof(Delete), new { id });
         }
 
         #endregion

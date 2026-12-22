@@ -11,11 +11,11 @@ namespace Company.DataAccess.Data.Repositories.Classes
         {
             if (withTraching)
             {
-                return _dbContext.Set<TEntity>().ToList(); // there is the importance of Set<TEntity> , Bcause i don'e know the type of it
+                return _dbContext.Set<TEntity>().Where(entity => entity.IsDeleted==false).ToList(); // there is the importance of Set<TEntity> , Bcause i don'e know the type of it
             }
             else
             {
-                return _dbContext.Set<TEntity>().AsNoTracking().ToList();
+                return _dbContext.Set<TEntity>().Where(entity => entity.IsDeleted == false).AsNoTracking().ToList();
             }
         }
         public TEntity? GetById(int id) => _dbContext.Set<TEntity>().Find(id);
