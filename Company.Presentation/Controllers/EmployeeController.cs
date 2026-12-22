@@ -71,7 +71,14 @@ namespace Company.Presentation.Controllers
         [HttpGet]
         public IActionResult Details(int? id)
         {
-            return View();
+            if(!id.HasValue)
+            {
+                return BadRequest();
+            }
+            var employee=_employeeService.GetEmployeeById(id.Value);
+                if(employee is null) return NotFound();
+            return View(employee);
+            
         }
 
         #endregion
